@@ -1,0 +1,16 @@
+.table-container {
+  width: 100%;
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid var(--border);
+
+    thead {
+      background-color: var(--bg);
+    }
+
+    tbody {
+      background-color: var(--bg);
+    }
+  }
+}
