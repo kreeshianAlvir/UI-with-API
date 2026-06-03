@@ -12,22 +12,27 @@ const Forms = ({ type, onClose }: FormsProps) => {
     switch (type) {
       case 'users':
         return (
-          <form>
+          <form id="form" onSubmit={handleSubmit}>
             <div className="form-group">
               <label htmlFor="name">Name</label>
-              <input type="text" placeholder="Name" />
+              <input name="name" type="text" placeholder="Name" />
             </div>
             <div className="form-group">
               <label htmlFor="email">Email</label>
-              <input type="email" id="email" placeholder="Email" />
+              <input name="email" type="email" id="email" placeholder="Email" />
             </div>
             <div className="form-group">
               <label htmlFor="age">Age</label>
-              <input type="number" id="age" placeholder="Age" />
+              <input name="age" type="number" id="age" placeholder="Age" />
             </div>
             <div className="form-group">
               <label htmlFor="hobbies">Hobbies</label>
-              <input type="text" id="hobbies" placeholder="Hobbies" />
+              <input
+                name="hobbies"
+                type="text"
+                id="hobbies"
+                placeholder="Hobbies(comma separated)"
+              />
             </div>
             <div className="form-group">
               <label htmlFor="department">Department</label>
@@ -42,15 +47,36 @@ const Forms = ({ type, onClose }: FormsProps) => {
         );
       case 'departments':
         return (
-          <form>
-            <input type="text" placeholder="Department Name" />
+          <form id="form" onSubmit={handleSubmit}>
+            <input name="name" type="text" placeholder="Department Name" />
           </form>
         );
     }
   };
 
-  const handleSubmit = async (e: React.MouseEvent<HTMLButtonElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    const data: any = {};
+    formData.forEach((value, key) => {
+      data[key] = value;
+    });
+
+    let res;
+    switch (type) {
+      case 'users':
+        data.hobbies = String(data.hobbies)
+          .split(',')
+          .map((hobby) => hobby.trim());
+        res = await createUser(data);
+        break;
+      case 'departments':
+        res = await createDepartment(data);
+        break;
+    }
+
+    console.log(res);
+    onClose();
   };
 
   return (
@@ -58,7 +84,9 @@ const Forms = ({ type, onClose }: FormsProps) => {
       {_populateForm()}
       <div className="button-container">
         <button onClick={onClose}>Cancel</button>
-        <button onClick={handleSubmit}>Submit</button>
+        <button type="submit" form="form">
+          Submit
+        </button>
       </div>
     </div>
   );

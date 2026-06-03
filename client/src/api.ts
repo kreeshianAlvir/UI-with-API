@@ -15,6 +15,9 @@ export async function getUserProfiles() {
 export async function createUser(data: any) {
   await fetch(`${API}/userProfile`, {
     method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
     body: JSON.stringify(data),
   });
 }
@@ -22,6 +25,9 @@ export async function createUser(data: any) {
 export async function createDepartment(data: any) {
   await fetch(`${API}/departments`, {
     method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
     body: JSON.stringify(data),
   });
 }

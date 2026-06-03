@@ -10,10 +10,13 @@ import {
   NotFoundException,
   Put,
   Delete,
+  UsePipes,
+  ValidationPipe,
 } from '@nestjs/common';
 import { UserProfileService } from './user-profile.service';
 import { ConfigService } from 'src/config/config.service';
 import { UserProfile } from './schemas/user-profile.schema';
+import { CreateUserProfileDto } from './dto/create-user-profile.dto';
 
 @Controller('userProfile')
 export class UserProfileController {
@@ -41,7 +44,8 @@ export class UserProfileController {
 
   //    get input from body
   @Post()
-  create(@Body() input: Partial<UserProfile>) {
+  @UsePipes(new ValidationPipe({ transform: true }))
+  create(@Body() input: CreateUserProfileDto) {
     console.log(input);
     return this.userProfileService.create(input);
   }

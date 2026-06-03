@@ -18,7 +18,7 @@ export class UserProfile {
   hobbies?: string[];
 
   @Prop()
-  departmentId?: string;
+  departmentId: string;
 }
 
 export const UserProfileSchema = SchemaFactory.createForClass(UserProfile);

@@ -7,6 +7,7 @@ import {
 import { InjectConnection, InjectModel } from '@nestjs/mongoose';
 import { Connection, Model } from 'mongoose';
 import { UserProfile } from './schemas/user-profile.schema';
+import { CreateUserProfileDto } from './dto/create-user-profile.dto';
 
 @Injectable()
 export class UserProfileService {
@@ -25,7 +26,7 @@ export class UserProfileService {
     return this.userProfileModel.find().limit(limit).exec();
   }
 
-  create(data: Partial<UserProfile>) {
+  create(data: CreateUserProfileDto) {
     return this.userProfileModel.create(data);
   }
 
